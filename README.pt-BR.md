@@ -8,6 +8,8 @@
 o vídeo, os áudios, as legendas e os capítulos **exatamente como estão no disco**: nada é recodificado. No fim, ele
 compara o MKV com o disco, faixa por faixa, e só dá o nome final ao arquivo se estiver tudo idêntico.
 
+**⬇️ O jeito mais fácil:** baixe o **[EternalTools-Instalador.exe](https://github.com/EternalTools/EternalTools/releases/latest/download/EternalTools-Instalador.exe)**, abra e clique em **Instalar** no EternalRemux. Ele cuida do FFmpeg e das atualizações, e não precisa de Python. Se o Windows avisar, clique em **Mais informações ▸ Executar assim mesmo**. [Conheça o EternalTools](https://github.com/EternalTools/EternalTools).
+
 Faz parte da família do [EternalDub](https://github.com/EternalTools/EternalDub) (e do EternalCut): o BDRemux que sai
 daqui pode ir direto para eles.
 
@@ -41,6 +43,13 @@ desmonta no fim.
 ## Como usar (sem programar)
 
 ### Instalar (uma vez só)
+**Pelo EternalTools (o mais fácil):** baixe e abra o **[EternalTools-Instalador.exe](https://github.com/EternalTools/EternalTools/releases/latest/download/EternalTools-Instalador.exe)** e clique em **Instalar** no
+EternalRemux. Não precisa de mais nada.
+
+**Sem o EternalTools:** em **Releases**, baixe o `EternalRemux-Windows-pasta.zip`, extraia e abra o `EternalRemux.exe`.
+Precisa do FFmpeg (item 2 abaixo).
+
+**Pelo código:**
 1. **Python 3**: baixe em [python.org](https://www.python.org/downloads/) e, na instalação, marque
    **"Add python.exe to PATH"**.
 2. **FFmpeg**: abra o Prompt de Comando e rode `winget install Gyan.FFmpeg`
@@ -48,8 +57,8 @@ desmonta no fim.
 3. Baixe os arquivos do EternalRemux (botão verde **Code ▸ Download ZIP**) e extraia numa pasta.
 
 ### Usar
-1. Dois cliques em **`Iniciar_EternalRemux.bat`** (na primeira vez ele instala o PySide6 sozinho).
-   Dica: arrastar a ISO para cima do `.bat` já abre o programa com ela.
+1. Abra o EternalRemux pelo EternalTools ou, pelo código, com dois cliques em **`Iniciar_EternalRemux.bat`** (na
+   primeira vez ele instala o PySide6 sozinho). Dica: arrastar a ISO para cima do `.bat` já abre o programa com ela.
 2. **Abrir ISO...** (ou **Abrir pasta ou unidade...**, ou arraste a ISO para a janela).
 3. Confira a tabela. As playlists **recomendadas já vêm marcadas**: é todo o conteúdo do disco sem repetir (o
    "assistir tudo" entra; as partes que já estão nele não entram de novo; extras com conteúdo próprio entram).
