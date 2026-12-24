@@ -2,20 +2,27 @@
 #
 # Como usar (sem programar): na pagina do projeto, aba "Actions" > "Gerar EternalRemux.exe" > "Run workflow".
 # Quando terminar (uns 5 minutos), baixe o arquivo em "Artifacts" no fim da pagina da execucao.
-# Tambem roda sozinho quando voce publica uma versao com uma tag "v..." (ex.: v1.0): o zip vai para Releases.
+# Tambem roda sozinho quando voce publica uma versao com uma tag "v..." (ex.: v1.0) e quando o EternalTools pede o
+# .exe de uma versao que ja saiu: o zip vai para Releases.
 name: Gerar EternalRemux.exe
 
 on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+  repository_dispatch:
+    types: [gerar-exe]
 
 permissions:
   contents: write
 
+env:
+  TAG: ${{ github.event.client_payload.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+
 jobs:
   windows:
     runs-on: windows-latest
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -32,6 +39,17 @@ jobs:
 
       - name: Testes (os que nao precisam de FFmpeg)
         run: python -m unittest tests.test_mpls tests.test_udf -v
+
+      # Sem o FFmpeg, o programa abre um aviso e o autoteste fica esperando um clique que nunca vem. Ele serve so para
+      # o teste e nao vai no zip.
+      - name: FFmpeg para o autoteste
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\ffmpeg.zip"
+          Invoke-WebRequest "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-essentials_build.zip" -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne "60f467265b1e312373dbcd92200c2618a74850f98d3d078e94296bb3fa2047ba") { throw "O FFmpeg baixado nao confere" }
+          Expand-Archive $zip "$env:RUNNER_TEMP\ffmpeg"
+          (Get-ChildItem "$env:RUNNER_TEMP\ffmpeg" -Recurse -Filter ffmpeg.exe).DirectoryName | Add-Content $env:GITHUB_PATH
 
       - name: Gerar o programa
         env:
@@ -64,8 +82,9 @@ jobs:
           name: EternalRemux-Windows-${{ matrix.modo }}
           path: EternalRemux-Windows-*.zip
 
-      - name: Publicar na pagina de Releases (so quando a execucao veio de uma tag)
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publicar na pagina de Releases (so quando ha uma versao)
+        if: env.TAG != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
           files: EternalRemux-Windows-*.zip
