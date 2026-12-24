@@ -1,0 +1,18 @@
+Amostras para os testes (pequenas, feitas no ambiente do Claude, Linux):
+
+tsmuxer_3clipes.mpls   playlist do tsMuxeR (2.6.x, git): 3 clipes com emenda perfeita, capítulos 0 / 4 / 9,5 s,
+                       H.264 + LPCM (por) + AC-3 (eng) + PGS (por).
+tsmuxer_truehd.mpls    playlist do tsMuxeR: TrueHD com núcleo AC-3 (eng), DTS (fre), E-AC-3 (spa), PGS (eng).
+escritor_angulos.mpls  playlist escrita por tests/disco.py: 2 itens, o 2º com 2 ângulos, marcas de capítulo e de
+                       ligação.
+mini.iso.gz            ISO UDF 2.50 (com partição de metadados) feita pelo tsMuxeR: 2 s de H.264 320x240 +
+                       LPCM + AC-3 + PGS, capítulos 0 / 1 s.
+
+mpeg2_480i_capitulos.iso.gz  ISO do tsMuxeR no formato das coletâneas de videoclipes: 8 s de MPEG-2 480i 29,97
+                       (GOP aberto) + LPCM 16 bits, capítulos 0 / 2,3 s (fora do quadro-chave) / 5,005 s.
+
+*.libbluray.json       o que a libbluray 1.3.4 (a biblioteca dos players de Blu-ray no Linux) entende de cada
+                       playlist: tempos em 90 kHz (o EternalRemux usa 45 kHz: metade). Gerado pelo programa bdref
+                       (C, libbluray), que não faz parte do EternalRemux.
+mini.esperado.json     MD5 do .m2ts e da playlist gravados pelo tsMuxeR numa pasta (o mesmo disco que a ISO):
+                       o leitor de ISO tem que tirar exatamente esses bytes de dentro da mini.iso.
