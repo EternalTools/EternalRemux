@@ -10,6 +10,19 @@ compara o MKV com o disco, faixa por faixa, e só dá o nome final ao arquivo se
 
 **⬇️ O jeito mais fácil:** baixe o **[EternalTools-Instalador.exe](https://github.com/EternalTools/EternalTools/releases/latest/download/EternalTools-Instalador.exe)**, abra e clique em **Instalar** no EternalRemux. Ele cuida do FFmpeg e das atualizações, e não precisa de Python. Se o Windows avisar, clique em **Mais informações ▸ Executar assim mesmo**. [Conheça o EternalTools](https://github.com/EternalTools/EternalTools).
 
+<!-- imagens -->
+<p align="center">
+  <img src="docs/demo.gif" alt="O EternalRemux lê um Blu-ray e salva o filme em MKV sem perda" width="760">
+</p>
+
+<p align="center">
+  <a href="docs/disco.png"><img src="docs/disco.png" alt="O que há no disco" title="O que há no disco" width="380"></a>
+  <a href="docs/pronto.png"><img src="docs/pronto.png" alt="MKV pronto e conferido" title="MKV pronto e conferido" width="380"></a>
+</p>
+
+<sub>Nas imagens: <i>Viagem à Lua</i> (Georges Méliès, 1902), música brasileira gravada entre 1902 e 1914 (Internet Archive) e narrações do LibriVox, tudo em domínio público.</sub>
+<!-- /imagens -->
+
 Faz parte da família do [EternalDub](https://github.com/EternalTools/EternalDub) (e do EternalCut): o BDRemux que sai
 daqui pode ir direto para eles.
 

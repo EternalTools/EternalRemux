@@ -8,6 +8,19 @@
 
 🇧🇷 **[Leia em português](README.pt-BR.md)** (full documentation)
 
+<!-- imagens -->
+<p align="center">
+  <img src="docs/en/demo.gif" alt="EternalRemux reads a Blu-ray and saves the movie as a lossless MKV" width="760">
+</p>
+
+<p align="center">
+  <a href="docs/en/disco.png"><img src="docs/en/disco.png" alt="What is on the disc" title="What is on the disc" width="380"></a>
+  <a href="docs/en/pronto.png"><img src="docs/en/pronto.png" alt="MKV done and verified" title="MKV done and verified" width="380"></a>
+</p>
+
+<sub>In the pictures: <i>A Trip to the Moon</i> (Georges Méliès, 1902), Brazilian music recorded between 1902 and 1914 (Internet Archive) and LibriVox narrations, all in the public domain.</sub>
+<!-- /imagens -->
+
 Part of the [EternalDub](https://github.com/EternalTools/EternalDub) family. The interface is available in English and Portuguese (top right).
 
 - **To run it from source:** double-click `Iniciar_EternalRemux.bat`, or build the .exe with `Gerar_EXE.bat`. FFmpeg is required (`winget install Gyan.FFmpeg`).
