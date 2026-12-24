@@ -82,9 +82,15 @@ jobs:
           name: EternalRemux-Windows-${{ matrix.modo }}
           path: EternalRemux-Windows-*.zip
 
-      - name: Publicar na pagina de Releases (so quando ha uma versao)
+      # So anexa o arquivo. O action-gh-release tambem regrava a Release, e o GitHub recusa isso ("Resource not accessible
+      # by integration") quando a receita mudou depois da tag.
+      - name: Colocar na Release (so quando ha uma versao)
         if: env.TAG != ''
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ env.TAG }}
-          files: EternalRemux-Windows-*.zip
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) { gh release create $env:TAG --verify-tag --title "EternalRemux $env:TAG" --generate-notes }
+          gh release upload $env:TAG (Get-Item EternalRemux-Windows-*.zip).Name --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Nao consegui enviar o arquivo para a Release" }
